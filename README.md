@@ -1,10 +1,40 @@
 # TraceKit
 
-[![CI](https://github.com/ShakkourRafea/TraceKit/actions/workflows/ci.yml/badge.svg)](https://github.com/ShakkourRafea/TraceKit/actions/workflows/ci.yml) · [Releases](https://github.com/ShakkourRafea/TraceKit/releases) · [MIT](LICENSE)
+**Inspect HTTP requests inside your Swift app.** See which endpoint failed, how long it took, and what the server returned without leaving the screen you’re debugging.
 
-Inspect async HTTP traffic inside a Swift app. Use **TraceKit** for capture and **TraceKitUI** for an optional SwiftUI inspector. Works with iOS 16+ and macOS 13+. Swift 5.9 package with no external dependencies.
+[![CI](https://github.com/ShakkourRafea/TraceKit/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ShakkourRafea/TraceKit/actions/workflows/ci.yml) [![Swift](https://img.shields.io/badge/Swift-5.9%2B-F05138?logo=swift&logoColor=white)](Package.swift) [![License](https://img.shields.io/badge/License-MIT-1565C0)](LICENSE)
 
-## Add to an existing app
+<p align="center">
+  <a href="Media/overview.png"><img src="Media/overview.png" width="30%" alt="Trace Lab activity, request timings and status codes"></a>
+  <a href="Media/details.png"><img src="Media/details.png" width="30%" alt="Login request with masked password and a 401 response"></a>
+  <a href="Media/dark.png"><img src="Media/dark.png" width="30%" alt="Trace Lab in dark mode"></a>
+</p>
+
+**[Watch the 19-second iPhone demo](Media/TraceLab.mp4)** · [Scenarios](Media/scenarios.png) · [Try Trace Lab](#try-trace-lab) · [Install](#install) · [Privacy](#capture-boundaries) · [Releases](https://github.com/ShakkourRafea/TraceKit/releases)
+
+## Try Trace Lab
+
+Open [TraceLab.xcodeproj](Demo/TraceLab.xcodeproj) from a local checkout, select an iPhone simulator and press **⌘R**. Six simulated requests start automatically. No backend or API key is required.
+
+1. Select **Failed** and open **POST /login**. Compare the masked password with the server’s 401 response.
+2. Choose **Run scenarios → Run all 15 scenarios**. Compare a 429 response with a timeout. One has a server response and the other has none.
+3. Select **Slow** to find the three-second inventory request. Search for **cart** to inspect a PATCH payload and replay the simulation.
+
+The optional live GET contacts jsonplaceholder.typicode.com. All 15 simulations run locally. The screenshots and recording show the demo on the main branch. The published 0.2.0 package has the earlier visual design.
+
+## How it works
+
+| Component | Responsibility |
+| --- | --- |
+| [TraceKit](Sources/TraceKit) | Instruments selected async calls, preserves the caller’s response and errors, and stores a bounded in-memory history. |
+| [TraceKitUI](Sources/TraceKitUI) | Observes the inspector, filters traffic and displays request details in SwiftUI or a UIKit hosting controller. |
+| [Trace Lab](Demo/TraceLab.swift) | Injects simulated responses, latency and failures through the same transport interface used by a real app. |
+
+Each request receives a UUID before its transport begins. A completion updates only the matching entry. If the user clears history while calls are in flight, those entries stay cleared. The [concurrency test](Tests/TraceKitTests/IntegrationTests.swift) runs 50 calls against a 20-entry limit and checks each retained response against its original route.
+
+## Install
+
+Requires Swift 5.9+, iOS 16+ or macOS 13+. No third-party dependencies.
 
 In Xcode choose File → Add Package Dependencies and paste `https://github.com/ShakkourRafea/TraceKit.git`. Select version 0.2.0 or later within the 0.2 series. For a Swift package manifest, add this dependency.
 
@@ -81,18 +111,6 @@ The default history holds the 100 newest requests in memory. Older requests can 
 JSON previews are off by default. Enabling captureJSON allows previews of JSON objects and arrays up to 16 KiB, capped at 4096 output bytes. Common sensitive keys are masked recursively. Add your own through additionalSensitiveKeys. Masking can miss secrets in text or unexpected fields. Header names and selected content metadata remain visible. Use test data and keep inspection in debug builds.
 
 The toolbar shares JSON metrics for the entire retained history, excluding URLs, headers and bodies. A single trace summary includes its visible endpoint. Review summaries before sharing. There is no automatic export.
-
-## Run Trace Lab
-
-Open **Demo/TraceLab.xcodeproj**, select TraceLab and an iPhone simulator running iOS 16 or newer, then press Command-R. Keep the parent directory intact. The project references the local package one level up.
-
-## A 60-second demo
-
-1. Five simulated calls start on launch. Open POST /login to see the 401 response and masked credentials.
-2. Choose Run scenarios → Run all 15 in parallel. Watch requests finish out of order. Each trace has a UUID so an older response updates its own row.
-3. Filter by Failed. Compare a 429 with a Retry-After header to a timeout with no HTTP response. Switch to Slow for the three-second inventory request.
-4. Search for cart, inspect the PATCH body, then run it again. Share summary exports only the method, endpoint, outcome, time and size.
-5. Optionally send a live GET to jsonplaceholder.typicode.com. All other scenarios use an in-process simulation, including offline, timeout, cancellation, binary data, HEAD, PUT and DELETE.
 
 ## Verify the package
 

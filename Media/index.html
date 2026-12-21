@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceKit · Rafea Shakkour</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f5f5f7;color:#19191c;letter-spacing:-.018em}
+main,header,footer{max-width:1100px;margin:auto;padding:24px 5%}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+a{color:#0064cb;text-decoration:none}a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:6vw;padding:24px 0 70px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(64px,8vw,104px);line-height:1.1;letter-spacing:-.065em}
+h2{font-size:clamp(29px,4vw,46px);line-height:1.1;letter-spacing:-.045em;margin:18px 0}
+h3{font-size:23px;letter-spacing:-.035em;line-height:1.2;margin:12px 0}
+p{color:#56565c;margin:18px 0}
+.lead{font-size:clamp(20px,2.3vw,26px);line-height:1.35}
+small{font-weight:600;color:#0064cb}
+video,img{display:block;width:100%;border-radius:12% / 5.6%;outline:1px solid #8883;box-shadow:0 20px 48px #11182718}
+video{background:black;max-width:310px;margin:auto}
+.button{display:inline-block;background:#0068d7;color:#fff;padding:12px 22px;border-radius:30px;margin:12px 12px 12px 0;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+article{padding:20px 0}
+article img{margin-bottom:36px}
+.note{background:#fff;border-radius:26px;padding:clamp(24px,4vw,50px);margin:26px 0}
+code{font-size:.88em}
+footer{border-top:1px solid #8884}
+@media(max-width:720px){.hero,.grid{grid-template-columns:1fr}.hero{gap:36px}.grid{gap:2px}img{max-width:270px;margin:auto}header,footer{font-size:13px}main{padding-top:6px}}
+@media(prefers-color-scheme:dark){body{background:#101012;color:#fafafa}p{color:#b6b6bf}.note{background:#202024}small,a{color:#68b4ff}}
+</style>
+<header><strong style="display:flex;align-items:center;gap:12px"><img src="../Demo/Assets.xcassets/AppIcon.appiconset/TraceLab.png" alt="" style="width:38px;border-radius:9px;margin:0;box-shadow:none">Rafea Shakkour</strong><a href="https://github.com/ShakkourRafea/TraceKit">GitHub ↗</a></header>
+<main>
+<section class="hero">
+<div><small>iOS development · Swift Package Manager</small>
+<h1>TraceKit</h1>
+<p class="lead">Find out why an HTTP request failed without leaving your app.</p>
+<p>I built a Swift network inspector with an optional SwiftUI interface. Trace Lab uses the same package to reproduce 15 network scenarios offline.</p>
+<a class="button" href="https://github.com/ShakkourRafea/TraceKit#install">Install the SDK</a>
+<a href="#design">Explore the design ↓</a></div>
+<video controls playsinline muted loop preload="metadata" poster="overview.png" src="TraceLab.mp4" aria-label="Trace Lab simulator tour showing a failed login, hidden password and network scenarios"></video>
+</section>
+<section id="design"><small>Trace Lab · iPhone simulator</small><h2>From a failed call to its cause.</h2>
+<div class="grid">
+<article><img src="failures.png" alt="Filtered HTTP errors"><h3>Isolate a failure</h3><p>Filter by outcome or search a path. A 401 points to an authentication problem. A timeout means no HTTP response arrived.</p></article>
+<article><img src="details.png" alt="Login details with password masked"><h3>Inspect the payload</h3><p>Compare the request with the response. The demo masks credentials. In the SDK, JSON previews and paths are off by default.</p></article>
+<article><img src="dark.png" alt="Inspector in dark mode"><h3>Reproduce a race</h3><p>Run all scenarios together. Watch each request update its own row as responses arrive out of order.</p></article>
+</div></section>
+<section class="note"><small>Engineering decisions</small><h2>What if the history changes mid-request?</h2><p>I assign each request a UUID before sending it. The inspector looks up that ID when the response arrives. Clearing history or evicting an old entry keeps it out of the list, even if the request finishes later.</p><p>One test launches 50 requests with room for 20 entries, then checks that every retained payload matches its route.</p><a href="https://github.com/ShakkourRafea/TraceKit/blob/main/Tests/TraceKitTests/IntegrationTests.swift">Read the integration tests ↗</a></section>
+</main>
+<footer>Rafea Shakkour · TraceKit<a href="https://github.com/ShakkourRafea/TraceKit/actions">GitHub Actions ↗</a></footer>
+</html>
