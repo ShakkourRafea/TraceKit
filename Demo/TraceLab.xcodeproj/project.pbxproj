@@ -4,8 +4,10 @@ archiveVersion = 1;
 classes = {};
 objectVersion = 56;
 objects = {
+000000000000000000000022 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+000000000000000000000023 = {isa = PBXBuildFile; fileRef = 000000000000000000000022; };
 000000000000000000000001 = {isa = PBXProject; buildConfigurationList = 000000000000000000000002; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; knownRegions = (en,Base); mainGroup = 000000000000000000000003; productRefGroup = 000000000000000000000004; packageReferences = (000000000000000000000005,); targets = (000000000000000000000006,); projectDirPath = ""; projectRoot = ""; };
-000000000000000000000003 = {isa = PBXGroup; children = (000000000000000000000007,000000000000000000000004,); sourceTree = "<group>"; };
+000000000000000000000003 = {isa = PBXGroup; children = (000000000000000000000007,000000000000000000000022,000000000000000000000004,); sourceTree = "<group>"; };
 000000000000000000000004 = {isa = PBXGroup; children = (000000000000000000000008,); name = Products; sourceTree = "<group>"; };
 000000000000000000000005 = {isa = XCLocalSwiftPackageReference; relativePath = ".."; };
 000000000000000000000006 = {isa = PBXNativeTarget; buildConfigurationList = 000000000000000000000009; buildPhases = (000000000000000000000010,000000000000000000000011,000000000000000000000012,); buildRules = (); dependencies = (); name = TraceLab; packageProductDependencies = (000000000000000000000013,000000000000000000000020,); productName = TraceLab; productReference = 000000000000000000000008; productType = "com.apple.product-type.application"; };
@@ -13,7 +15,7 @@ objects = {
 000000000000000000000008 = {isa = PBXFileReference; explicitFileType = wrapper.application; path = TraceLab.app; sourceTree = BUILT_PRODUCTS_DIR; };
 000000000000000000000010 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000014,); runOnlyForDeploymentPostprocessing = 0; };
 000000000000000000000011 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000015,000000000000000000000021,); runOnlyForDeploymentPostprocessing = 0; };
-000000000000000000000012 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+000000000000000000000012 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000000023,); runOnlyForDeploymentPostprocessing = 0; };
 000000000000000000000013 = {isa = XCSwiftPackageProductDependency; package = 000000000000000000000005; productName = TraceKit; };
 000000000000000000000020 = {isa = XCSwiftPackageProductDependency; package = 000000000000000000000005; productName = TraceKitUI; };
 000000000000000000000014 = {isa = PBXBuildFile; fileRef = 000000000000000000000007; };
@@ -23,6 +25,6 @@ objects = {
 000000000000000000000009 = {isa = XCConfigurationList; buildConfigurations = (000000000000000000000018,000000000000000000000019,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
 000000000000000000000016 = {isa = XCBuildConfiguration; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.0; CLANG_ENABLE_MODULES = YES; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; ENABLE_TESTABILITY = YES; }; name = Debug; };
 000000000000000000000017 = {isa = XCBuildConfiguration; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.0; CLANG_ENABLE_MODULES = YES; }; name = Release; };
-000000000000000000000018 = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = com.rafeashakkour.TraceLab; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2"; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; MARKETING_VERSION = 0.2.0; CURRENT_PROJECT_VERSION = 1; CODE_SIGN_STYLE = Automatic; }; name = Debug; };
-000000000000000000000019 = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = com.rafeashakkour.TraceLab; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2"; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; MARKETING_VERSION = 0.2.0; CURRENT_PROJECT_VERSION = 1; CODE_SIGN_STYLE = Automatic; }; name = Release; };
+000000000000000000000018 = {isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; INFOPLIST_KEY_CFBundleDisplayName = "Trace Lab"; PRODUCT_BUNDLE_IDENTIFIER = com.rafeashakkour.TraceLab; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2"; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; MARKETING_VERSION = 0.2.0; CURRENT_PROJECT_VERSION = 1; CODE_SIGN_STYLE = Automatic; }; name = Debug; };
+000000000000000000000019 = {isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; INFOPLIST_KEY_CFBundleDisplayName = "Trace Lab"; PRODUCT_BUNDLE_IDENTIFIER = com.rafeashakkour.TraceLab; PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = "1,2"; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; MARKETING_VERSION = 0.2.0; CURRENT_PROJECT_VERSION = 1; CODE_SIGN_STYLE = Automatic; }; name = Release; };
 }; rootObject = 000000000000000000000001; }
