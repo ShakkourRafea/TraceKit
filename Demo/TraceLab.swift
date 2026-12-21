@@ -122,30 +122,35 @@ struct Dashboard: View {
     .onAppear {
       guard !ui.seeded else { return }
       ui.seeded = true
-      [Scenario.browse, .create, .login, .missing, .slow].forEach(run)
+      [Scenario.missing, .slow, .edit, .create, .login, .browse].forEach(run)
     }
     .sheet(isPresented: $ui.showLab) {
       NavigationStack {
         List {
           if !kit.recording { Button("Resume recording") { kit.recording = true } }
-          Section("Local simulations • no internet needed") {
-            Button("Run all 15 in parallel") {
+          Section {
+            Button {
               Scenario.allCases.dropLast().forEach(run)
               reset()
-            }.bold()
-            ForEach(Scenario.allCases.dropLast(), id: \.self) { item in
-              Button {
-                run(item)
-                reset()
-              } label: {
-                HStack {
-                  Text(item.rawValue)
-                  Spacer()
-                  Text(item.spec.0).font(.caption.monospaced()).foregroundStyle(.secondary)
-                }
-              }
-            }
-          }.disabled(!kit.recording)
+            } label: {
+              Label("Run all 15 scenarios", systemImage: "play.circle.fill").font(.headline).frame(
+                maxWidth: .infinity
+              ).padding(.vertical, 6)
+            }.buttonStyle(.borderedProminent).buttonBorderShape(.capsule).controlSize(.large)
+              .listRowInsets(EdgeInsets()).listRowBackground(Color.clear)
+          } footer: {
+            Text("Runs in parallel on this device. No internet required.")
+          }
+          .disabled(!kit.recording)
+          group(
+            "HTTP errors", [.login, .missing, .quota, .crash], "exclamationmark.triangle.fill",
+            .orange)
+          group(
+            "Network conditions", [.slow, .offline, .timeout, .cancel], "waveform.path.ecg", .purple
+          )
+          group(
+            "Requests", [.browse, .create, .update, .edit, .remove, .head, .binary],
+            "arrow.up.arrow.down", .blue)
           Section("External • jsonplaceholder.typicode.com") {
             Button("Send live GET /todos/1") {
               run(.live)
@@ -155,6 +160,27 @@ struct Dashboard: View {
         }.navigationTitle("Scenarios").toolbar { Button("Done") { ui.showLab = false } }
       }
     }
+  }
+  func group(_ title: String, _ items: [Scenario], _ symbol: String, _ color: Color) -> some View {
+    Section(title) {
+      ForEach(items, id: \.self) { item in
+        Button {
+          run(item)
+          reset()
+        } label: {
+          HStack(spacing: 12) {
+            Image(systemName: symbol).font(.subheadline.bold()).foregroundStyle(.white)
+              .frame(width: 30, height: 30).background(
+                color.gradient, in: RoundedRectangle(cornerRadius: 8))
+            Text(item.rawValue).foregroundStyle(.primary)
+            Spacer()
+            Text(item.spec.2 >= 400 ? String(item.spec.2) : item.spec.0).font(
+              .caption.monospaced().bold()
+            ).foregroundStyle(.secondary)
+          }.padding(.vertical, 2)
+        }.buttonStyle(.plain)
+      }
+    }.disabled(!kit.recording)
   }
   func reset() {
     ui.showLab = false
